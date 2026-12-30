@@ -18,7 +18,6 @@ const Quiz = () => {
     resetQuiz,
     score,
     answers,
-    isLastQuestion,
   } = useQuiz()
 
   const [timeLeft,       setTimeLeft]       = useState(TIME_PER_QUESTION)
@@ -46,6 +45,7 @@ const quizStartTime = useRef(Date.now())
     : []
 
   const question = questionList[currentQuestion] ?? null
+  const isLastQuestion = questionList.length > 0 && currentQuestion === questionList.length - 1
 
   // ✅ Timer in useEffect — never triggers setState during render
   useEffect(() => {

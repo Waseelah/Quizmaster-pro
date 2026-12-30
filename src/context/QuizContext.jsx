@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react'
-import { questions} from '../data/questions'
+import { questions as allQuestions } from '../data/questions'
 const QuizContext = createContext(null)
 
 export const QuizProvider = ({ children }) => {
@@ -55,7 +55,7 @@ const submitAnswer = (questionIndex, selectedOption, isCorrect, points) => {
     setQuizCompleted(true)
 
     if (playerName && selectedCategory) {
-      const questions = quizData.questions[selectedCategory.id]
+      const questions = allQuestions[selectedCategory.id]
       const maxScore  = questions.reduce((sum, q) => sum + q.points, 0)
       const percentage = Math.round((score / maxScore) * 100)
 
